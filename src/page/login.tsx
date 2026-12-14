@@ -2,19 +2,17 @@ import { Box, VStack, Text, Input, Button, Spinner, useToast,
  InputGroup, InputLeftElement, InputRightElement } from "@chakra-ui/react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-;
-import { useAuthRepository } from "../repository/useAuthRepository";
 import { BsEye, BsEyeSlash } from "react-icons/bs";
 import { BiLock } from "react-icons/bi";
 import { TfiEmail } from "react-icons/tfi";
 import { ROUTE_CREATE_ACCOUNT } from "../utils/constants";
-
+import {useAuth} from "../context/AuthContext"
 
 
 export function Login() {
   const toast = useToast()
   const navigate = useNavigate()
-   const log=useAuthRepository(state=>state.login)
+  const { login,user }=useAuth()
   const [loader, setLoader] = useState(false)
   const [dadosDador, setdadosDador] = useState({
     email: "",
@@ -34,26 +32,28 @@ export function Login() {
    }
 
 
-  const login = async () => {
+  const signIn = async () => {
 
     if (dadosDador?.email !== "" && dadosDador?.password !== "") {
       setLoader(true)
 
-    setTimeout(()=>{
-           log(dadosDador.email, dadosDador.password)
-  .then((res) => {
+    setTimeout(async ()=>{
+        await login(dadosDador.email, dadosDador.password).then(() => {
+  
+        setLoader(false);
+        if(user?.role=="user"){
+          navigate("/homePage")
+        }else{
+          navigate("/adminPage")
+        }
 
-    setLoader(false);
-    navigate(res);
-
-  })
-  .catch((error) => {
-        console.error("ERRO:", error);
-    console.log("Código:", error?.code);
-
-    setLoader(false);
-
-    switch (error?.code) {
+      }).catch((error) => {
+          console.error("ERRO:", error);
+      console.log("Código:", error?.code);
+  
+      setLoader(false);
+  
+      switch (error?.code) {
 
       case "auth/invalid-email":
 
@@ -165,7 +165,7 @@ export function Login() {
               value={dadosDador.email}
               onChange={(event) => setdadosDador({ ...dadosDador, email: event.target.value })} />         
            </InputGroup>
-    </Box>
+         </Box>
 
           <Box w="100%">
             <Text fontWeight={"normal"}>Password</Text>
@@ -191,7 +191,7 @@ export function Login() {
           </Box>
 
           <Box w={"100%"}>
-            <Button onClick={login}
+            <Button onClick={signIn}
               colorScheme={"green"} disabled={loader?true:false}
               width={"100%"} variant={"solid"}>
               {loader ? <Spinner />: "Login"}

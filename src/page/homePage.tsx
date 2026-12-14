@@ -1,4 +1,4 @@
-import { Box, List, ListItem } from "@chakra-ui/react";
+import { Box, List, ListItem, useDisclosure } from "@chakra-ui/react";
 import { Text, Input, InputLeftElement, InputGroup } from '@chakra-ui/react'
 import {  useEffect, useMemo, useRef, useState } from "react";
 import { CiSearch } from "react-icons/ci";
@@ -7,14 +7,14 @@ import { Flex, Icon,} from "@chakra-ui/react";
 import {Menu,MenuItem,MenuList, MenuButton,} from "@chakra-ui/react";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { FaUniversity } from 'react-icons/fa'
-import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
-import {auth} from "../firebase/firebaseAuth"
-import { ROUTE_ADMIN_PAGE, ROUTE_LOGIN_PAGE, ROUTE_VIEW } from "../utils/constants";
-import type { userInterface } from "../Types/userType";
+import { ROUTE_ADMIN_PAGE, ROUTE_VIEW } from "../utils/constants";
+
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { Avatar } from "@chakra-ui/react";
-import type { UniversityType } from "../Types/universityInterface";
+import type { UniversityInterface, UniversityType } from "../Types/universityInterface";
+import {DrawerPage} from "../components/menu/drawer";
+import {useAuth } from "../context/AuthContext";
 
 interface props{
   transfer:(dados:UniversityType)=>void
@@ -26,16 +26,17 @@ export function HomePage({transfer}:props){
    const [search,setSearch]=useState("")
    const [searchStart,setSearchStart]=useState(false)
    const [result,setResult]=useState("")
-   const [id,setId]=useState("")
-   const [user,setUser]=useState<userInterface>()
-   const getUser=useDataRepository(state=>state.getUser)
    const sugestCourse=useDataRepository(state=>state.sugestCourse)
    const navigate=useNavigate()
+   const {user,logout}=useAuth()
+   const [details,setDetails]=useState<UniversityInterface>()
    const sugest=useDataRepository(state=>state.getCourses)
    const getSchool=useDataRepository(state=>state.getSchool)
    const listSchool=useDataRepository(state=>state.listSchool)
    const getUni=useDataRepository(state=>state.getUniversity)
-   const listUni=useDataRepository(state=>state.listUni)
+   const listUni=useDataRepository(state=>state.listUni) 
+  const { isOpen, onOpen, onClose } = useDisclosure()
+
    const ref = useRef<HTMLInputElement>(null);
   const [aberto, setAberto] = useState(false);   
   const [indice, setIndice] = useState(-1);
@@ -85,27 +86,7 @@ function selecionar(valor: string) {
           } 
    } 
 
-
-   useEffect(()=>{
-      verificar()
-   },[])
-
-   const verificar=()=>{
-       
-      onAuthStateChanged(auth,(user)=>{
-         if(user?.uid){
-             setId(user?.uid)
-             const dadosRole=localStorage.getItem("MinhaEscola")
-             const dadoRole=dadosRole?.replace(/['"]+/g,'')
-             console.log(dadoRole)
-             if(dadoRole=="schoolUser"){
-               navigate(ROUTE_ADMIN_PAGE.route)
-             }
-            }else{
-              navigate(ROUTE_LOGIN_PAGE.route)
-            }
-      })
-   }
+ if(user?.role=="schoolUser"){ navigate(ROUTE_ADMIN_PAGE.route) }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     switch (e.key) {
@@ -135,30 +116,13 @@ function selecionar(valor: string) {
   }
 
 
-  useEffect(()=>{
-    if(id){
-      getUser(id).then((res)=>{
-        setUser(res)
-      })
-    }
-},[id])
-
-const Logout=()=>{
-   const auth = getAuth();
-       signOut(auth).then(() => {
-       }).catch((error) => {
-    
-         console.error("Erro ao fazer logout:", error);});
-         localStorage.removeItem("MinhaEscola")
-         navigate(ROUTE_LOGIN_PAGE.route)
-}
 
   return(
      <Box 
      padding={1}
      height={"100vh"}
      display={"flex"} 
-     bg={"blackAlpha.200"}
+     bg={"#090c1e"}
      flexDirection={"column"} 
      justifyContent={searchStart?"none":"center"}
      alignContent={"flex-start"}
@@ -176,7 +140,7 @@ const Logout=()=>{
              <Avatar name={user?.name!}/>
            </MenuButton>
            <MenuList>
-             <MenuItem  onClick={()=>Logout()}
+             <MenuItem  onClick={()=>logout()}
               color={"red.300"} fontWeight={"medium"} 
               >Logout</MenuItem>
              
@@ -199,7 +163,7 @@ const Logout=()=>{
              <InputLeftElement>
                <Menu>
                    <MenuButton>
-                     <BsThreeDotsVertical />
+                     <BsThreeDotsVertical color="white"/>
                    </MenuButton>
                    <MenuList>
                      <MenuItem  onClick={()=>Medio()}
@@ -218,7 +182,8 @@ const Logout=()=>{
           value={search}
           placeholder="Coloque o nome do curso"
           size="lg"
-          bg={"white"}
+          focusBorderColor="white"
+           color="white"
           boxShadow={"0px 0px 2px 0px grey"}
           borderRadius="999px"
           onFocus={() => setAberto(true)}
@@ -300,6 +265,7 @@ const Logout=()=>{
       <Box display={searchStart?"flex":"none"} gap={2} 
       width={"100%"} padding={5} justifyContent={"center"}
       flexDirection={"column"} alignItems={"center"}
+      
       >
           {medio==true? 
             
@@ -307,10 +273,8 @@ const Logout=()=>{
             <Box  display={"flex"} width={"100%"}
             flexDirection={"column"} justifyContent={"center"} alignItems={"center"}> 
 
-              <Text bg={"red.100"} height={"40px"} display={"flex"} justifyContent={"center"}
-              alignItems={"center"} 
-                 width={"10%"} borderRadius={"50%"}><CiSearch color="red" size={20}/></Text> 
-              <Text color={"black"} fontWeight={"bold"} fontSize={20}>
+              <CiSearch color="red" size={30} fontWeight={"bold"}/>
+              <Text color={"red.600"} fontWeight={"bold"} fontSize={20}>
                 Nenhuma instituição encontrada para “{result}”
               </Text>
               <Text color={"grey"}>Tente outro termo, verifique a ortografia</Text></Box>
@@ -374,12 +338,10 @@ const Logout=()=>{
         <Box 
             key={item}
              w={{base:"100%",md:"40%",lg:"40%"}}
-             bg="white"
+             bg={"rgb(255, 255, 255, 0.1)"}  
              borderRadius="10px"
              _hover={{
-                boxShadow:"0px 0px 3px 0px grey",
-                
-                
+                boxShadow:"0px 0px 3px 0px grey",             
              }}
              p={5}
              position="relative"
@@ -404,18 +366,23 @@ const Logout=()=>{
                  display={"flex"} alignItems={"center"} gap={2}
                   color={"grey"}>Mais detalhes <IoIosArrowRoundForward size={"24px"}
                   cursor={"pointer"}
-                  onClick={()=>(
-                    transfer(index),
-                    navigate(ROUTE_VIEW.route)
-                  )}/></Text>
+                  onClick={()=>{
+                    setDetails(index as UniversityInterface),
+                    onOpen()}}/></Text>
                </Flex>
        
            </Box>
             
           ))}
-      </Box>
 
 
+          
+
+    </Box>
+
+
+     <DrawerPage isOpen={isOpen} onClose={onClose} 
+     instData={details!}/>
 
 
      </Box>

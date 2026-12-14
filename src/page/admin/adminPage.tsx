@@ -10,24 +10,18 @@ import PrimaryButton from "../../components/buttons/primaryButton"
 import InputField from "../../components/forms/inputField"
 import WebsiteInput from "../../components/forms/webSiteInput"
 import CourseInput from "../../components/forms/courseInput"
-import { onAuthStateChanged } from "firebase/auth"
-import {auth} from "../../firebase/firebaseAuth"
 import { useNavigate } from "react-router-dom"
-import { ROUTE_HOME_PAGE, ROUTE_LOGIN_PAGE, ROUTE_VIEW } from "../../utils/constants"
-import { useDataRepository } from "../../repository/useDataRepository"
-import type { userInterface } from "../../Types/userType"
-import type { UniversityType } from "../../Types/universityInterface"
+import { ROUTE_HOME, ROUTE_VIEW } from "../../utils/constants"
 
+import type { UniversityType } from "../../Types/universityInterface"
+import {useAuth} from "../../context/AuthContext"
 
 interface props{
    transfer:(institute:UniversityType)=>void
 }
 
 export function AdminPage({transfer}:props) {
-const [id,setId]=useState("")
 const navigate=useNavigate()
-const [user,setUser]=useState<userInterface>()
-const getUser=useDataRepository(state=>state.getUser)
 const getUni=UseAdminRepository(state=>state.getUniversities)
 const getSchool=UseAdminRepository(state=>state.getSchools)
 const listSchool=UseAdminRepository(state=>state.listSchool)
@@ -39,6 +33,8 @@ const [upDateCard,setUpDateCard]=useState(false)
 const [course, setCourse] = useState("");
 const [courseName,setCourseName]=useState("");
 const [webSiteName,setWebSiteName]=useState("");
+
+const {user}=useAuth()
 
 const [courses, setCourses] = useState<string[]>([]);
  const changeToMe=()=>{
@@ -78,6 +74,7 @@ const ActualizarData=()=>{
 }
 
 
+
 const Previsualizar=(index:UniversityType)=>{
     
 transfer(index)
@@ -96,43 +93,18 @@ const CancelUpDate=()=>{
    setUpDateCard(false)
 }
 
-useEffect(() => {
-    verificar()
-    
- },[]);
-
-
- const verificar=()=>{
-    
-   onAuthStateChanged(auth,(user)=>{
-      if(user?.uid){
-          setId(user?.uid)
-          const dadosRole=localStorage.getItem("MinhaEscola")
-          const dadoRole=dadosRole?.replace(/['"]+/g,'')
-          if(dadoRole=="user"){
-            navigate(ROUTE_HOME_PAGE.route)
-          }
-         }else{
-          navigate(ROUTE_LOGIN_PAGE.route)
-         }
-        
-   })
-}
-
 useEffect(()=>{
-    if(id){
-      getUser(id).then((res)=>{
-        setUser(res)
-      })
-      getSchool(id)
-      getUni(id)
-    }
-},[id])
+     getSchool(user?.id!)
+      getUni(user?.id!)
+    
+},[user])
 
+
+if(user?.role!=="schoolUser"){navigate(ROUTE_HOME.route)}
   
   return (
     <Box>
-        <DashboardLayout name={user?.name!}> 
+        <DashboardLayout> 
            <Box display={upDateCard?"flex":"none"} bg={"white"} width={"100%"} flexWrap={"wrap"} gap={7}
             padding={5}>
                <Box width={"100%"}>

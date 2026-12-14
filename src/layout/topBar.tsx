@@ -14,11 +14,8 @@ import {
 import SearchInput from "../components/search/searchInput";
 import UserAvatar from "../components/avatar/userAvatar";
 
-interface props{
-    Name:string
-}
 
-export default function Topbar({Name}:props){
+export default function Topbar(){
 
     return(
 
@@ -66,7 +63,7 @@ export default function Topbar({Name}:props){
 
             <Flex ml={5}>
 
-                <UserAvatar name={Name}/>
+                <UserAvatar/>
 
             </Flex>
 

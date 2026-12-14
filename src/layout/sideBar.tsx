@@ -7,22 +7,15 @@ import {
 
 import { BiLogOut } from "react-icons/bi";
 import SidebarItem from "../components/menu/sideBarItem";
-import { ROUTE_ADD_SCHOOL,ROUTE_ADMIN_PAGE,ROUTE_LOGIN_PAGE } from "../utils/constants";
-import { useNavigate } from "react-router-dom";
-import { getAuth, signOut } from "firebase/auth";
-
+import { ROUTE_ADD_SCHOOL,ROUTE_ADMIN_PAGE} from "../utils/constants";
+import {useAuth} from "../context/AuthContext";
 
 export default function Sidebar() {
-    const navigate=useNavigate()
+   
+    const {logout} = useAuth()
 
  const log_out=()=>{
-    const auth = getAuth();
-     signOut(auth).then(() => {
-     }).catch((error) => {
-  
-       console.error("Erro ao fazer logout:", error);});
-       localStorage.removeItem("MinhaEscola")
-       navigate(ROUTE_LOGIN_PAGE.route)
+    logout()
    }
     return (
 

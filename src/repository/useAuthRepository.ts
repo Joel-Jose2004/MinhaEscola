@@ -2,9 +2,12 @@ import {create} from "zustand"
 import AuthDao from "../databases/AuthDao";
 import { UserDao } from "../databases/userDao";
 import type { userInterface } from "../Types/userType";
+import { signOut } from "firebase/auth";
+
 
 interface actions{
-   login:(email:string,password:string)=>Promise<string>,
+   login:(email:string,password:string)=>Promise<userInterface|undefined>,
+   logout:(auth:any)=>Promise<void>,
    createAccount:(userData:userInterface,password:string)=>Promise<string>
    verify:(email:string)=>Promise<void>
    
@@ -78,7 +81,7 @@ createAccount(userData,password) {
  })
 },
 
-login:async(email,password):Promise<string>=>{
+login:async(email,password):Promise<userInterface|undefined>=>{
 
  try {
 
@@ -86,13 +89,8 @@ login:async(email,password):Promise<string>=>{
 
     try {
       const dados=await UserDao.shared.getUserByEmail(email)
-      
-      if(dados?.role=="schoolUser"){
-        return "/AdminPage"
-      }{
-        return "/HomePage"
-      }
-
+        
+       return dados
     } catch (error) {
 
       if (
@@ -108,12 +106,23 @@ login:async(email,password):Promise<string>=>{
 
   } catch (error) {
 
-
     throw error;
   }
 
 
 },
+
+logout:async(auth):Promise<void>=>{
+     
+         signOut(auth).then(() => {
+         }).catch((error) => {
+      
+           console.error("Erro ao fazer logout:", error);});
+           localStorage.removeItem("MinhaEscola")
+           window.location.href="/";  
+           
+},
+
 verify:async(email):Promise<void> =>{
     try{
        AuthDao.shared.checkEmail(email).then((userRecord)=>{
