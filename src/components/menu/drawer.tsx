@@ -2,7 +2,6 @@ import { Box, Text,Flex} from "@chakra-ui/react";
 import {
   Drawer,
   DrawerBody,
-  DrawerFooter,
   DrawerHeader,
   DrawerOverlay,
   DrawerContent,
