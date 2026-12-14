@@ -84,31 +84,32 @@ const Regist=async()=>{
         
 }
     return(
-        <Box height={"100vh"} bg={"blackAlpha.200"}
+        <Box height={"100vh"} bg={" #090c1e"}
          display={"flex"} justifyContent={"center"} alignItems={"center"}
+         
         >
          
           <Box width={{base:"90%",sm:"55%",md:"45%",lg:"40%"}} display={"flex"} 
-          flexDirection={"column"} gap={"5px"} bg={"white"}
-          borderRadius={"5px"}
+          flexDirection={"column"} gap={"5px"} bg={"rgb(255,255,255,0.1)"}
+          borderRadius={"5px"} 
         padding={"15px"}
-          boxShadow={"0px 1px 10px grey"}>
+          >
             
             <Text fontWeight={"bold"} fontSize={"larger"}
-             display={"flex"} justifyContent={"center"} color={"green.600"}>Registar Usuário</Text>
+             display={"flex"} justifyContent={"center"} color={"white"}>Registar Usuário</Text>
             
             <VStack gap={5}>
             <Box w="100%">    
-            <Text fontWeight={"normal"} >Nome</Text>
-            <Input  type="text" placeholder="Nome Completo" focusBorderColor="green.600"
+            <Text fontWeight={"normal"} color={"whiteAlpha.800"}>Nome</Text>
+            <Input  type="text" placeholder="Nome Completo" focusBorderColor="blue.600"
             name="nome"
             value={userData?.name}
              onChange={(e)=>setUserData({...userData,name:e.target.value}as userInterface)}
             /></Box>
 
             <Box w="100%">
-            <Text fontWeight={"normal"}>Telefone</Text>
-            <Input type="text" placeholder={"Número Telefone"} focusBorderColor="green.600"
+            <Text fontWeight={"normal"} color={"whiteAlpha.800"}>Telefone</Text>
+            <Input type="text" placeholder={"Número Telefone"} focusBorderColor="blue.600"
               name="phone"
             maxLength={9}
               value={userData?.phone}
@@ -116,27 +117,28 @@ const Regist=async()=>{
              </Box>
 
               <Box w="100%">
-            <Text fontWeight={"normal"}>E-mail</Text>
-            <Input type="email" placeholder="Email" focusBorderColor="green.600"
+            <Text fontWeight={"normal"} color={"whiteAlpha.800"}>E-mail</Text>
+            <Input type="email" placeholder="Email" focusBorderColor="blue.600"
               name="email"
               value={userData?.email}
                onChange={(e)=>setUserData({...userData, email:e.target.value}as userInterface)}
                /></Box>
 
                 <Box w="100%">
-            <Text fontWeight={"normal"}>Palavra-Passe</Text>
+            <Text fontWeight={"normal"} color={"whiteAlpha.800"}>Palavra-Passe</Text>
               <InputGroup >
                       <InputLeftElement >
-                              <BiLock />              
+                              <BiLock color={"white"}/>              
                      </InputLeftElement>
           
           
                       <InputRightElement >
-                             {eyeOpen?<BsEyeSlash cursor={"pointer"} onClick={()=>SeePassword()}/>
+                             {eyeOpen?<BsEyeSlash cursor={"pointer"} color={"white"} onClick={()=>SeePassword()}/>
                              :
-                             <BsEye cursor={"pointer"} onClick={()=>SeePassword()}/>  }             
+                             <BsEye cursor={"pointer"} onClick={()=>SeePassword()} color={"white"}/>  }             
                      </InputRightElement>
-                <Input type={typeInput} placeholder="Palavra-Passe" focusBorderColor="green.600"
+
+                <Input type={typeInput} placeholder="Palavra-Passe" focusBorderColor="blue.600"
                   name="passe"
                   value={getPassworsd}
                    onChange={(e)=>setgetPassword(e.target.value)}/>
@@ -146,8 +148,8 @@ const Regist=async()=>{
                </Box>
 
             <Box w="100%">
-            <Text fontWeight={"normal"}>Data Nascimento</Text>
-            <Input type="date" placeholder="Data Nascimento" focusBorderColor="green.600"
+            <Text fontWeight={"normal"} color={"whiteAlpha.800"}>Data Nascimento</Text>
+            <Input type="date" placeholder="Data Nascimento" focusBorderColor="blue.600"
               name="nascimento"
               value={userData?.date_born}
                onChange={(e)=>setUserData({...userData, date_born:e.target.value}as userInterface)} 
@@ -159,17 +161,20 @@ const Regist=async()=>{
           flexDirection={"column"}
           justifyContent={"center"}>              
             <Button
-            colorScheme="green" variant={"solid"}
-            color={"white"} disabled={loading?true:false}
+             variant={"solid"}
+                
+                colorScheme={"blue"}
+               
+             disabled={loading?true:false}
             onClick={Regist} width={"100%"}>
               {loading ? <Spinner/>:"Registar"}
               </Button>
               
-               <Text color={"blackAlpha.800"}
+               <Text color={"whiteAlpha.800"}
                width={"100%"} display={"flex"} justifyContent={"center"}>
                 Já tenho conta<Button 
-                onClick={()=>navigate("/Login")}variant={"link"} colorScheme="green">Login</Button> </Text>
-               <Button variant={"link"} colorScheme="green" onClick={()=>navigate("/")}>Página Inicial</Button>
+                onClick={()=>navigate("/Login")}variant={"link"} colorScheme="blue">Login</Button> </Text>
+               <Button variant={"link"} colorScheme="blue" onClick={()=>navigate("/")}>Página Inicial</Button>
               </Box>
 
             </VStack>            

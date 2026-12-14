@@ -4,11 +4,14 @@ import {
     Text
 } from "@chakra-ui/react";
 
-interface props{
-    name:string
-}
+import {useAuth} from "../../context/AuthContext";
 
-export default function UserAvatar({name}:props){
+
+
+
+
+export default function UserAvatar(){
+         const {user}=useAuth()
 
     return(
 
@@ -20,7 +23,7 @@ export default function UserAvatar({name}:props){
 
             <Avatar
                 size="sm"
-                name={name}
+                name={user?.name}
             />
 
             <Flex
@@ -31,7 +34,7 @@ export default function UserAvatar({name}:props){
                     fontWeight="600"
                     fontSize="14px"
                 >
-                    {name}
+                    {user?.name}
                 </Text>
 
                 <Text

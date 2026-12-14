@@ -5,10 +5,10 @@ import Topbar from "./topBar";
 
 interface Props {
     children: React.ReactNode;
-    name:string,
+
 }
 
-export default function DashboardLayout({children,name}: Props) {
+export default function DashboardLayout({children}: Props) {
  
 
     return (
@@ -29,7 +29,7 @@ export default function DashboardLayout({children,name}: Props) {
                 left={{base:"1px",lg:"260px"}}
             >
 
-                <Topbar Name={name} />
+                <Topbar/>
 
                 <Flex
                     flex="1"
