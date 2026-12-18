@@ -158,7 +158,7 @@ const Regist=async()=>{
 
 
           <Box w={"100%"} display={"flex"} 
-          flexDirection={"column"}
+          flexDirection={"column"} gap={2}
           justifyContent={"center"}>              
             <Button
              variant={"solid"}
@@ -170,10 +170,7 @@ const Regist=async()=>{
               {loading ? <Spinner/>:"Registar"}
               </Button>
               
-               <Text color={"whiteAlpha.800"}
-               width={"100%"} display={"flex"} justifyContent={"center"}>
-                Já tenho conta<Button 
-                onClick={()=>navigate("/Login")}variant={"link"} colorScheme="blue">Login</Button> </Text>
+
                <Button variant={"link"} colorScheme="blue" onClick={()=>navigate("/")}>Página Inicial</Button>
               </Box>
 

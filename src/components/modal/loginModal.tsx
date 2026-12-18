@@ -151,7 +151,7 @@ const navigate=useNavigate()
                backdropFilter="auto"
                 backdropBlur="5px"/>
                  <ModalContent  padding={2} bg={"#031636"} borderColor={"blue.900"} borderWidth={"1px"}
-                 >
+                  width={{base:"90%",md:"100%",lg:"100%"}}>
                     
                     <ModalHeader display={"flex"} justifyContent={"center"} color={"white"}
                     fontWeight={"bold"} fontSize={"larger"}>Login</ModalHeader>
@@ -216,7 +216,7 @@ const navigate=useNavigate()
                                <Box width={"100%"} display={"flex"} justifyContent={"space-between"}
                                flexDirection={"column"} >
                                  <Text
-                                   color={"white"}
+                                   color={"white"} flexWrap={"wrap"}
                                    width={"100%"} display={"flex"} justifyContent={"center"}>
                                    Não tenho uma conta?
                                    <Button variant={"link"} colorScheme="white"
