@@ -1,4 +1,4 @@
-import { Box,Text,Flex,Button, useDisclosure } from "@chakra-ui/react";
+import { Box,Text,Flex,Button, useDisclosure, Spinner } from "@chakra-ui/react";
 import { LoginModal } from "../components/modal/loginModal";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +10,10 @@ export function Home(){
     const { user, loading} =useAuth()
     const navigate=useNavigate()
     
-    if(loading) return <div>Carregando...</div>;
+    if(loading) return <Box display={"flex"} justifyContent={"center"} alignItems={"center"}
+    height={"100vh"}>
+            <Spinner />
+        </Box>
 
     if(user?.role==="user"){ navigate(ROUTE_HOME_PAGE.route)
 
@@ -24,7 +27,7 @@ export function Home(){
         display={"flex"}
         flexDirection={"column"}
         alignItems={"center"}
-        gap={"20%"}
+        gap={{base:"10%",md:"18%",lg:"20%"}}
         >
 
         <Box width={"100%"}
@@ -33,25 +36,25 @@ export function Home(){
             fontSize={"25px"}>MinhaEscola</Text>
         </Box>
 
-         <Box  width={"50%"} gap={3} 
+         <Box  width={{base:"100%",md:"80%",lg:"50%"}} gap={3} 
          display={"flex"} flexDirection={"column"}>
              <Flex flexDirection={"column"} >
                 <Text
                  color={"white"}
                  textAlign={"center"}
-                 fontSize={"45px"}
+                 fontSize={{base:"25px",md:"40px",lg:"45px"}}
                  fontWeight={"medium"}>Encontre a Escola Ideal e</Text>
                 
                 <Text
                  color={"white"}
-                 fontSize={"45px"}
+                 fontSize={{base:"25px",md:"40px",lg:"45px"}}
                  textAlign={"center"}
                  fontWeight={"medium"}>Explore
                   o Maior Acerto de</Text>
 
                 <Text
                  textAlign={"center"}
-                 fontSize={"45px"}
+                 fontSize={{base:"25px",md:"40px",lg:"45px"}}
                  bgGradient="linear(to-r, blue.400, purple)"
                  bgClip="text"
                  fontWeight={"medium"}> Teses & Dissertações</Text>
@@ -60,14 +63,14 @@ export function Home(){
 
              <Flex flexDirection={"column"}>
                 <Text 
-                fontSize={"20px"}
+                fontSize={"18px"} display={"flex"} justifyContent={"center"} flexWrap={"wrap"}
                 textAlign={"center"}
                 color={"whiteAlpha.600"}>
                 Conecte-se às melhores instituições de ensino do país e
                </Text>
 
                <Text 
-                fontSize={"20px"}
+                fontSize={"18px"}  display={"flex"} justifyContent={"center"} flexWrap={"wrap"}
                 textAlign={"center"}
                 color={"whiteAlpha.600"}>
                 acesse livremente milhares

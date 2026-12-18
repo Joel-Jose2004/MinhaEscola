@@ -148,7 +148,7 @@ function selecionar(valor: string) {
           </Menu>
        </Box>
       
-    <Box width={{base:"90%",md:"50%",lg:"50%"}} gap={2}
+    <Box width={{base:"90%",md:"50%",lg:"50%"}} gap={{base:8,md:2,lg:2}} 
      borderRadius={"20"}
     display={"flex"} flexDirection={"column"} alignItems={"center"}
          padding={2}>
@@ -167,10 +167,10 @@ function selecionar(valor: string) {
                    </MenuButton>
                    <MenuList>
                      <MenuItem  onClick={()=>Medio()}
-                      bg={medio?"green.500":"blackAlpha.200"} color={medio?"white":"black"}
+                      bg={medio?"blue.800":"blackAlpha.200"} color={medio?"white":"black"}
                       >Ensino Médio</MenuItem>
                      <MenuItem onClick={()=>Superior()}
-                     bg={superior?"green.500":"blackAlpha.200"} color={superior?"white":"black"}
+                     bg={superior?"blue.800":"blackAlpha.200"} color={superior?"white":"black"}
                      display={"flex"} alignItems={"center"} gap={2} >Ensino Superior</MenuItem>
                    </MenuList>
                 </Menu>
