@@ -1,5 +1,6 @@
 import {
     Box,
+    Button,
     Flex,
     Heading,
     IconButton,
@@ -26,6 +27,7 @@ export default function Topbar(){
             align="center"
             borderBottom="1px solid"
             borderColor="gray.200"
+           
         >
 
             <Heading
@@ -35,7 +37,8 @@ export default function Topbar(){
               MinhaEscola Admin
             </Heading>
 
-            <Spacer/>
+            <Spacer display={{base:"none",md:"flex",lg:"flex"}}/>
+            
 
             <Box
              display={{base:"none",lg:"flex"}}><SearchInput/></Box>
@@ -44,12 +47,16 @@ export default function Topbar(){
                 ml={6}
                 gap={2}
             >
-
+             
+            <Button variant={"ghost"} color={"blue.600"}
+            display={{base:"none",md:"flex",lg:"flex"}}>Adicionar escola</Button>
+            
                 <IconButton
                     aria-label="Notificações"
                     icon={<FiBell/>}
                     variant="ghost"
                     borderRadius="full"
+                    display={{base:"none",md:"flex",lg:"flex"}}
                 />
 
                 <IconButton
@@ -57,6 +64,7 @@ export default function Topbar(){
                     icon={<FiHelpCircle/>}
                     variant="ghost"
                     borderRadius="full"
+                    display={{base:"none",md:"flex",lg:"flex"}}
                 />
 
             </Flex>

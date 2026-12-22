@@ -3,8 +3,16 @@ import {
     Flex,
     Text
 } from "@chakra-ui/react";
+import {
+  Menu,
+  MenuButton,
+  MenuList,
+  MenuItem,
+} from '@chakra-ui/react'
+
 
 import {useAuth} from "../../context/AuthContext";
+
 
 
 
@@ -20,12 +28,23 @@ export default function UserAvatar(){
             gap={3}
             cursor="pointer"
         >
+          
+                  <Menu>
+                    <MenuButton  >
+                        <Avatar
+                            size="sm"
+                            name={user?.name}
+                        />
 
-            <Avatar
-                size="sm"
-                name={user?.name}
-            />
-
+                    </MenuButton>
+                    <MenuList>
+                      <MenuItem >Universidade</MenuItem>
+    
+                      <MenuItem >Escola</MenuItem>
+                      
+                    </MenuList>
+                  </Menu>
+           
             <Flex
                 direction="column"
             >

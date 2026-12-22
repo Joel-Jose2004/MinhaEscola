@@ -1,8 +1,8 @@
-import { Box, HStack, Icon,Flex,Tag,Text, Select, Link,Button, Stack, Heading } from "@chakra-ui/react"
+import { Box, HStack, Icon,Text, Button, Stack, Heading } from "@chakra-ui/react"
 import DashboardLayout from "../../layout/dashBoardLayout"
 import { useEffect, useState } from "react"
 import { UseAdminRepository } from "../../repository/useAdminRepository"
-import { FiHome, FiMapPin, FiStar } from "react-icons/fi"
+import { FiFilter, FiMapPin, FiPhone } from "react-icons/fi"
 import CardContainer from "../../components/cards/cardContainer"
 import DynamicCourseList from "../../components/forms/dinamicCourseList"
 import SecondaryButton from "../../components/buttons/secondButton"
@@ -11,16 +11,29 @@ import InputField from "../../components/forms/inputField"
 import WebsiteInput from "../../components/forms/webSiteInput"
 import CourseInput from "../../components/forms/courseInput"
 import { useNavigate } from "react-router-dom"
-import { ROUTE_HOME, ROUTE_VIEW } from "../../utils/constants"
+import { ROUTE_HOME} from "../../utils/constants"
+import {
+  Table,
+  Thead,
+  Tbody,
+  Tr,
+  Th,
+  Td,
+  TableContainer,
+} from '@chakra-ui/react'
+import {
+  Menu,
+  MenuButton,
+  MenuList,
+  MenuItem,
+} from '@chakra-ui/react'
 
-import type { UniversityType } from "../../Types/universityInterface"
+
+
 import {useAuth} from "../../context/AuthContext"
 
-interface props{
-   transfer:(institute:UniversityType)=>void
-}
 
-export function AdminPage({transfer}:props) {
+export function AdminPage() {
 const navigate=useNavigate()
 const getUni=UseAdminRepository(state=>state.getUniversities)
 const getSchool=UseAdminRepository(state=>state.getSchools)
@@ -75,12 +88,6 @@ const ActualizarData=()=>{
 
 
 
-const Previsualizar=(index:UniversityType)=>{
-    
-transfer(index)
-    navigate(ROUTE_VIEW.route)
-}
-
 const removeCourse = (index:number)=>{
     setCourses(
         courses.filter((_,i)=>i!==index)
@@ -105,8 +112,12 @@ if(user?.role!=="schoolUser"){navigate(ROUTE_HOME.route)}
   return (
     <Box>
         <DashboardLayout> 
+          
            <Box display={upDateCard?"flex":"none"} bg={"white"} width={"100%"} flexWrap={"wrap"} gap={7}
-            padding={5}>
+            padding={5}
+            height={"auto"}
+            minHeight={"480px"}
+            >
                <Box width={"100%"}>
                     
                        <Heading     
@@ -175,300 +186,122 @@ if(user?.role!=="schoolUser"){navigate(ROUTE_HOME.route)}
            </Box>
 
           <Box width={"100%"} bg={"white"} padding={5}
-            display={upDateCard?"none":"flex"} flexDirection={"column"} gap={5} borderRadius={5}>
-              <Box display={"flex"} gap={5}>
-                <Button colorScheme="purple" onClick={changeToUni}>Universidade</Button>
-                <Button colorScheme="purple" onClick={changeToMe}>Escola</Button>
-              </Box>
+            display={upDateCard?"none":"flex"} flexDirection={"column"} gap={5} borderRadius={5}
+            height={"auto"}
+            minHeight={"480px"}
+            >
+              
+              <Box display={"flex"}  justifyContent={"space-between"}
+              alignItems={"center"} flexWrap={"wrap"}>
+                <Text
+                 fontWeight={"bold"}
+                 fontSize={"22px"}
+                 >Listando todas as instituições</Text>
+
+                <Menu>
+                  <MenuButton as={Button} colorScheme="blue" >
+                   <Text display={"flex"} alignItems={"center"} gap={2}><Icon as={FiFilter}/> Filtrar</Text>
+                  </MenuButton>
+                  <MenuList>
+                    <MenuItem onClick={changeToUni} 
+                    bg={uni?"#090c1e":"none"} 
+                    color={uni?"white":"black"}>Universidade</MenuItem>
+
+                    <MenuItem onClick={changeToMe} 
+                    bg={med?"#090c1e":"none"} 
+                    color={med?"white":"black"}>Escola</MenuItem>
+                    
+                  </MenuList>
+                </Menu>
+            </Box>
 
 
           <Box display={uni?"flex":"none"} width={"100%"} gap={5}>
-          {listUni.map((index,item)=>(
-                 
-        <Box 
-            key={item}
-             w="400px"
-             bg="white"
-             borderRadius="28px"
-             border="1px solid"
-             borderColor="green.200"
-             p={7}
-             position="relative"
-             overflow="hidden"
-             boxShadow="sm"
-           >
-             {/* Círculo decorativo */}
-             <Box
-               position="absolute"
-               top="-90px"
-               right="-90px"
-               w="180px"
-               h="180px"
-               bg="green.50"
-               borderRadius="full"
-             />
-       
-             {/* Nota */}
-             <Flex
-               position="absolute"
-               top={6}
-               right={6}
-               bg="gray.50"
-               px={3}
-               py={2}
-               borderRadius="16px"
-               align="center"
-               gap={2}
-               boxShadow="sm"
-             >
-               <Icon as={FiStar} color="orange.400" fill="orange" />
-               <Text fontWeight="700">4.8</Text>
-             </Flex>
-       
-             {/* Topo */}
-             <Flex align="center" gap={4}>
-               <Flex
-                 w="50px"
-                 h="50px"
-                 borderRadius="18px"
-                 bg="green.50"
-                 align="center"
-                 justify="center"
-               >
-                 <Icon
-                   as={FiHome}
-                   color="green.600"
-                   boxSize={6}
-                 />
-               </Flex>
-       
-               <Tag
-                 bg="green.50"
-                 color="green.700"
-                 borderRadius="full"
-                 px={4}
-                 py={2}
-                 fontWeight="600"
-                 fontSize="11px"
-                 letterSpacing="1px"
-               >
-                 ENSINO SUPERIOR
-               </Tag>
-             </Flex>
-       
-             {/* Nome */}
-             <Text
-               mt={7}
-               fontSize="30px"
-               fontWeight="700"
-               lineHeight="1.2"
-             >
-               {index.name}
-             </Text>
-       
-             {/* Informações */}
-             <HStack
-               mt={4}
-               color="gray.600"
-               spacing={3}
-               flexWrap="wrap"
-             >
-               <HStack spacing={1}>
-                 <Icon as={FiMapPin} />
-                 <Text>{}</Text>
-               </HStack>
-             </HStack>
-       
-             {/* Cursos */}
-             <Box mt={8}>
-               <Text
-                 fontSize="13px"
-                 color="gray.600"
-                 letterSpacing="1px"
-                 fontWeight="600"
-                 mb={3}
-               >
-                 CURSOS
-               </Text>
-                 <Select>
-                  {index.courses.map(index=>(
-                    <option value={index}>
-                    {index}</option>
-                  ))}
-                   
-                </Select>
-                 
-             </Box>
-       
-             {/* Linha */}
-             <Box
-               h="1px"
-               bg="gray.200"
-               mt={10}
-               mb={6}
-             />
-       
-             {/* Rodapé */}
-             <Flex
-               justify="space-between"
-               align="center"
-               flexWrap={"wrap"}
-             >
-              <Button onClick={()=>Previsualizar(index)}>Preview</Button>
+          
+          <TableContainer width={"100%"}>
+            <Table variant='simple'>
+                
+                <Thead>
+                  <Tr>
+                    <Th>Nome</Th>
+                    <Th>Localização</Th>
+                    <Th>Contacto</Th>
+                    <Th>Acção</Th>
+                  </Tr>
+                </Thead>
+                <Tbody>
+                  {listUni.map((index,item)=>(
+                  <Tr key={item}>
+                    <Td>{index.name}</Td>
+                    <Td >
+                       <Text display={"flex"} alignItems={"center"} gap={3}>
+                          <Icon as={FiMapPin} /> {index.location}
+                       </Text>
+                       </Td>
 
-               <Button colorScheme="green" onClick={()=>Editar(index.name,index.link,index.courses)}>
-                    Editar</Button>
-             </Flex>
-           </Box>
-          ))}
+                    <Td >
+                      <Text display={"flex"} alignItems={"center"} gap={3}>
+                         <Icon as={FiPhone} />
+                         {index.phone}
+                      </Text> 
+                    </Td>
+
+                    <Td>
+                       <Button colorScheme="blue" variant={"outline"}
+                       onClick={()=>Editar(index.name,index.link,index.courses)}>Editar</Button>
+                    </Td>
+                  </Tr>
+                   ))}
+                </Tbody>
+               
+              </Table>
+            </TableContainer>
+                 
+
             </Box>
 
             <Box display={med?"flex":"none"} width={"100%"}>
-          {listSchool.map((index,item)=>(
-                 
-        <Box 
-            key={item}
-             w="400px"
-             bg="white"
-             borderRadius="28px"
-             border="1px solid"
-             borderColor="green.200"
-             p={7}
-             position="relative"
-             overflow="hidden"
-             boxShadow="sm"
-           >
-             {/* Círculo decorativo */}
-             <Box
-               position="absolute"
-               top="-90px"
-               right="-90px"
-               w="180px"
-               h="180px"
-               bg="green.50"
-               borderRadius="full"
-             />
-       
-             {/* Nota */}
-             <Flex
-               position="absolute"
-               top={6}
-               right={6}
-               bg="gray.50"
-               px={3}
-               py={2}
-               borderRadius="16px"
-               align="center"
-               gap={2}
-               boxShadow="sm"
-             >
-               <Icon as={FiStar} color="orange.400" fill="orange" />
-               <Text fontWeight="700">4.8</Text>
-             </Flex>
-       
-             {/* Topo */}
-             <Flex align="center" gap={4}>
-               <Flex
-                 w="50px"
-                 h="50px"
-                 borderRadius="18px"
-                 bg="green.50"
-                 align="center"
-                 justify="center"
-               >
-                 <Icon
-                   as={FiHome}
-                   color="green.600"
-                   boxSize={6}
-                 />
-               </Flex>
-       
-               <Tag
-                 bg="green.50"
-                 color="green.700"
-                 borderRadius="full"
-                 px={4}
-                 py={2}
-                 fontWeight="600"
-                 fontSize="11px"
-                 letterSpacing="1px"
-               >
-                 ENSINO MÉDIO
-               </Tag>
-             </Flex>
-       
-             {/* Nome */}
-             <Text
-               mt={7}
-               fontSize="30px"
-               fontWeight="700"
-               lineHeight="1.2"
-             >
-               {index.name}
-             </Text>
-       
-             {/* Informações */}
-             <HStack
-               mt={4}
-               color="gray.600"
-               spacing={3}
-               flexWrap="wrap"
-             >
-               <HStack spacing={1}>
-                 <Icon as={FiMapPin} />
-                 <Text>{}</Text>
-               </HStack>
-             </HStack>
-       
-             {/* Cursos */}
-             <Box mt={8}>
-               <Text
-                 fontSize="13px"
-                 color="gray.600"
-                 letterSpacing="1px"
-                 fontWeight="600"
-                 mb={3}
-               >
-                 CURSOS
-               </Text>
-                 <Select>
-                  {index.courses.map(index=>(
-                    <option value={index}>
-                    {index}</option>
-                  ))}
-                   
-                </Select>
-                 
-             </Box>
-       
-             {/* Linha */}
-             <Box
-               h="1px"
-               bg="gray.200"
-               mt={10}
-               mb={6}
-             />
-       
-             {/* Rodapé */}
-             <Flex
-               justify="space-between"
-               align="center"
-             >
-               <Text color="gray.600">
-                 Nosso website
-               </Text>
-       
-               <HStack
-                 color="green.600"
-                 fontWeight="700"
-                 cursor="pointer"
-               >
+              
+          <TableContainer width={"100%"}>
+            <Table variant='simple'>
+                
+                <Thead>
+                  <Tr>
+                    <Th>Nome</Th>
+                    <Th>Localização</Th>
+                    <Th>Contacto</Th>
+                    <Th>Acção</Th>
+                  </Tr>
+                </Thead>
+                <Tbody>
+             {listSchool.map((index,item)=>(
+                  <Tr key={item}>
+                    <Td>{index.name}</Td>
+                    <Td >
+                       <Text display={"flex"} alignItems={"center"} gap={3}>
+                          <Icon as={FiMapPin} /> {index.location}
+                       </Text>
+                       </Td>
 
-                 <Link >Site</Link>
-               </HStack>
-             </Flex>
-           </Box>
+                    <Td >
+                      <Text display={"flex"} alignItems={"center"} gap={3}>
+                         <Icon as={FiPhone} />
+                         {index.phone}
+                      </Text> 
+                    </Td>
+
+                    <Td>
+                       <Button colorScheme="blue" variant={"outline"}
+                       onClick={()=>Editar(index.name,index.link,index.courses)}>Editar</Button>
+                    </Td>
+                  </Tr>
+                 
           ))}
+          
+                </Tbody>
+               
+              </Table>
+            </TableContainer>
             </Box>
             
         </Box>
