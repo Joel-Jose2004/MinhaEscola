@@ -1,5 +1,4 @@
-import { Box, Flex } from "@chakra-ui/react";
-import Sidebar from "./sideBar";
+import { Flex } from "@chakra-ui/react";
 import Topbar from "./topBar";
 
 
@@ -17,23 +16,19 @@ export default function DashboardLayout({children}: Props) {
             maxH="100vh"
             bg="background"
         >
-           <Box display={{base:"none",lg:"flex"}}>
-            <Sidebar/> 
-          </Box>
           
             <Flex
                 flex="1"
                 direction="column"
-                width={"80%"}
+                width={{base:"80%",md:"80%",lg:"100%"}}
                 position={"absolute"}
-                left={{base:"1px",lg:"260px"}}
             >
 
                 <Topbar/>
 
                 <Flex
                     flex="1"
-                    p={8}
+                    p={8} 
                     bg={"blackAlpha.200"}
                     width={{base:"124%",lg:"100%"}}
                 >

@@ -33,8 +33,7 @@ const route=createBrowserRouter([
     children:[
     {
       path:ROUTE_ADMIN_PAGE.route,
-      element:<AdminPage
-      transfer={(insitute)=>setDados(insitute)}/>  
+      element:<AdminPage/>  
     },{
       path:ROUTE_ADD_SCHOOL.route,
       element:<AddSchool/>
