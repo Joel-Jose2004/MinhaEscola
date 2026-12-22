@@ -8,19 +8,15 @@ import {Menu,MenuItem,MenuList, MenuButton,} from "@chakra-ui/react";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { FaUniversity } from 'react-icons/fa'
 import { useNavigate } from "react-router-dom";
-import { ROUTE_ADMIN_PAGE, ROUTE_VIEW } from "../utils/constants";
+import { ROUTE_ADMIN_PAGE } from "../utils/constants";
 
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { Avatar } from "@chakra-ui/react";
-import type { UniversityInterface, UniversityType } from "../Types/universityInterface";
+import type { UniversityInterface} from "../Types/universityInterface";
 import {DrawerPage} from "../components/menu/drawer";
 import {useAuth } from "../context/AuthContext";
 
-interface props{
-  transfer:(dados:UniversityType)=>void
-}
-
-export function HomePage({transfer}:props){
+export function HomePage(){
    const [medio,setMedio]=useState(true)
    const [superior,setSuperior]=useState(false)
    const [search,setSearch]=useState("")
@@ -284,7 +280,7 @@ function selecionar(valor: string) {
         <Box 
              key={item}
              w={{base:"100%",md:"40%",lg:"40%"}}
-             bg="white"
+             bg="rgb(255, 255, 255, 0.1)"
              borderRadius="10px"
             
              _hover={{
@@ -311,10 +307,9 @@ function selecionar(valor: string) {
                  <Text
                  display={"flex"} alignItems={"center"} gap={2}
                   color={"grey"}>Mais detalhes <IoIosArrowRoundForward size={"24px"}
-                  cursor={"pointer"} onClick={()=>(
-                    transfer(index),
-                    ROUTE_VIEW.route
-                  )}/></Text>
+                  cursor={"pointer"} onClick={()=>{
+                    setDetails(index as UniversityInterface),
+                    onOpen()}}/></Text>
               </Flex>             
                          
           </Box>
